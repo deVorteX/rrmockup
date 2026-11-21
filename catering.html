@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catering & Contact | Our Rustic Roots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="mock-bar">MOCKUP — sample content, photos and dates are placeholders for review</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#9e2a2b"/>
+<path d="M20 30V17" stroke="#f6efe3" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M20 20c-6 0-9-4-9-9 5 0 9 3 9 9zM20 17c0-6 4-9 9-9 0 5-3 9-9 9z" fill="#c8d3a8"/>
+<path d="M14 30c2-2 4-2 6 0 2-2 4-2 6 0" stroke="#f6efe3" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>Our Rustic Roots</span></a>
+    <nav class="nav"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="calendar.html">Calendar</a><a href="about.html">About Us</a><a href="catering.html" class="active">Catering & Contact</a></nav>
+  </div>
+</header>
+
+<section class="hero page-hero">
+  <div class="img " data-label="Banner: catered event spread"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=70" alt="Banner: catered event spread" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></div>
+  <div class="wrap"><p class="eyebrow">Catering &amp; private events</p><h1>Let's Feed Your Crowd</h1>
+  <p class="lead">From backyard weddings to office lunches, we bring the truck (or just the food) to you.</p></div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="center" style="margin-bottom:32px"><p class="eyebrow">How it works</p><h2>Catering Options</h2></div>
+    <div class="packages">
+      <div class="package"><h3>Truck Service</h3><p class="from">From $X / guest</p><p>We park the truck at your event and serve guests made-to-order from a custom menu.</p>
+        <ul><li>Great for 50–250 guests</li><li>2–3 hour service window</li><li>Minimum spend applies</li></ul></div>
+      <div class="package featured"><h3>Rustic Buffet</h3><p class="from">From $X / guest</p><p>Family-style spread set up on-site with seasonal mains, sides and dessert.</p>
+        <ul><li>Weddings &amp; rehearsal dinners</li><li>Setup &amp; serving staff</li><li>Rustic serving ware</li></ul></div>
+      <div class="package"><h3>Drop-Off</h3><p class="from">From $X / guest</p><p>Boxed lunches or party trays delivered ready to eat.</p>
+        <ul><li>Office lunches &amp; meetings</li><li>Individually labeled boxes</li><li>Melbourne / Palm Bay delivery</li></ul></div>
+    </div>
+    <p class="note">Pricing shown as "$X" — confirm whether they want to publish starting prices or just say "Request a quote".</p>
+  </div>
+</section>
+<section class="alt" id="contact">
+  <div class="wrap grid c2" style="align-items:start">
+    <form class="form" onsubmit="return false">
+      <h2>Catering Request / Contact Us</h2>
+      <p style="color:var(--muted);margin-top:0">Tell us about your event and we'll get back to you within 2 business days.</p>
+      <div class="fields">
+        <div><label for="n">Name *</label><input id="n" type="text" placeholder="Jane Smith"></div>
+        <div><label for="e">Email *</label><input id="e" type="email" placeholder="jane@email.com"></div>
+        <div><label for="p">Phone</label><input id="p" type="tel" placeholder="(321) 555-0123"></div>
+        <div><label for="r">Reason for contacting *</label><select id="r"><option>Catering request</option><option>Book the truck at my business</option><option>General question</option><option>Farm / vendor partnership</option></select></div>
+        <div><label for="d">Event date</label><input id="d" type="date"></div>
+        <div><label for="g">Estimated guests</label><select id="g"><option>Select…</option><option>Under 25</option><option>25–50</option><option>50–100</option><option>100–250</option><option>250+</option></select></div>
+        <div class="full"><label for="l">Event location / city</label><input id="l" type="text" placeholder="e.g. Viera, backyard wedding"></div>
+        <div class="full"><label>Service type</label>
+          <div class="checks"><label><input type="checkbox"> Truck service</label><label><input type="checkbox"> Rustic buffet</label><label><input type="checkbox"> Drop-off</label><label><input type="checkbox"> Not sure yet</label></div></div>
+        <div class="full"><label for="m">Tell us about your event</label><textarea id="m" placeholder="Type of event, dietary needs, budget, anything else we should know…"></textarea></div>
+        <div class="full"><button class="btn" type="button">Send Request</button></div>
+      </div>
+      <p class="note">Visual only for now. In production this would email the owner (and optionally send the customer an auto-reply).</p>
+    </form>
+    <div class="contact-side">
+      <div class="contact-box">
+        <h3>Contact Info</h3>
+        <p>📞 <a href="#">(321) 555-0142</a></p>
+        <p>✉️ <a href="#">hello@ourrusticroots.com</a></p>
+        <p>📍 Serving Melbourne, Palm Bay &amp; all of Brevard County</p>
+        <p>⏰ Replies Mon–Fri, 9am–5pm</p>
+      </div>
+      <div class="img wide-img" data-label="Photo: plated catering dish"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=70" alt="Photo: plated catering dish" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></div>
+      <div class="value"><h3>Good to Know</h3><p>We book popular dates (weekends, Oct–May) 2–3 months out. Custom seasonal menus are built with you, and we can accommodate vegetarian, gluten-free and other dietary needs.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#9e2a2b"/>
+<path d="M20 30V17" stroke="#f6efe3" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M20 20c-6 0-9-4-9-9 5 0 9 3 9 9zM20 17c0-6 4-9 9-9 0 5-3 9-9 9z" fill="#c8d3a8"/>
+<path d="M14 30c2-2 4-2 6 0 2-2 4-2 6 0" stroke="#f6efe3" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>Our Rustic Roots</span></a>
+        <p>Farm-to-table food truck serving Melbourne, Palm Bay and the Space Coast. Seasonal menus, local farms, made from scratch.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="about.html">About Us</a></li><li><a href="catering.html">Catering & Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Get in Touch</h4>
+        <ul>
+          <li>📞 (321) 555-0142</li>
+          <li>✉️ hello@ourrusticroots.com</li>
+          <li>📍 Serving Brevard County, FL</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow the Truck</h4>
+        <p>Find out where we're parked today.</p>
+        <div class="social"><a href="#" title="Facebook">f</a><a href="#" title="Instagram">ig</a><a href="#" title="TikTok">tt</a></div>
+      </div>
+    </div>
+    <div class="bottom">© 2026 Our Rustic Roots · Mockup for client review</div>
+  </div>
+</footer>
+</body>
+</html>
