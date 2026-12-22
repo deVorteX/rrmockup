@@ -232,3 +232,20 @@ section{padding:64px 0}
 /* Narrow screens: shrink the name; hide the header tagline (the footer still shows it) */
 @media (max-width:600px){ .logo{font-size:1.2rem} .logo-mark{height:46px} .site-footer .logo-mark{height:80px} }
 @media (max-width:420px){ .logo{font-size:1.1rem} .logo-mark{height:40px} .site-header .logo-tag{display:none} }
+
+/* Nav toggle: hidden on desktop. On phones (JS on) the nav collapses into a dropdown under one slim header row. */
+.nav-toggle{display:none}
+@media (max-width:700px){
+  .site-header .wrap{flex-wrap:nowrap;gap:10px;padding-top:0;padding-bottom:0;min-height:52px}
+  .site-header .logo{min-width:0;flex:1 1 auto;font-size:1.05rem;gap:8px}
+  .site-header .logo-mark{height:40px;width:auto}
+  .site-header .logo-text{min-width:0}
+  .site-header .logo-text > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .site-header .logo-tag{display:none}
+  .js .nav-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-left:auto;padding:0;border:0;border-radius:8px;background:var(--ink);color:var(--cream);font-size:1.6rem;line-height:1;cursor:pointer}
+  .js .nav-toggle:hover,.js .nav-toggle:focus-visible{background:rgba(246,239,227,.14)}
+  .js .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;flex-wrap:nowrap;gap:0;padding:6px 12px 12px;background:var(--ink);border-top:1px solid rgba(246,239,227,.15);border-bottom:4px solid var(--red);box-shadow:0 12px 24px rgba(0,0,0,.3)}
+  .js .nav.open{display:flex}
+  .js .nav a{padding:14px 12px;font-size:1.05rem;min-height:44px;display:flex;align-items:center}
+}
+@media (max-width:360px){ .site-header .logo{font-size:.95rem;gap:6px} .site-header .logo-mark{height:34px} .site-header .wrap{gap:6px} }
