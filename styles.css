@@ -1,4 +1,4 @@
-/* Our Rustic Roots — mockup styles */
+/* Poppy's Rustic Kitchen — mockup styles */
 :root{
   --red:#9e2a2b; --red-dark:#7a1f20; --cream:#f6efe3; --paper:#fbf7f0;
   --wood:#6b4a2f; --ink:#2b211b; --muted:#6f625a; --sage:#6f7f52; --line:#e3d7c4;
@@ -18,9 +18,13 @@ section{padding:64px 0}
 
 /* Header / nav */
 .site-header{background:var(--ink);position:sticky;top:0;z-index:20;border-bottom:4px solid var(--red)}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font-family:"Fraunces",Georgia,serif;font-size:1.45rem;font-weight:700}
-.logo svg{width:34px;height:34px}
+.logo-mark{height:60px;width:auto;flex:none;display:block}
+.site-footer .logo-mark{height:96px}
+.site-footer .logo{flex-direction:column;align-items:flex-start;gap:8px}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo-tag{font-family:"Lato",Arial,sans-serif;font-size:.72rem;font-weight:400;letter-spacing:.03em;color:var(--cream);opacity:.8}
 .nav{display:flex;flex-wrap:wrap;gap:4px}
 .nav a{color:var(--cream);text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:.95rem}
 .nav a:hover{background:rgba(246,239,227,.12)}
@@ -39,6 +43,7 @@ section{padding:64px 0}
 /* Images (with labeled fallback if a stock photo fails to load) */
 .img{position:relative;overflow:hidden;background:#d9cbb6;border-radius:var(--radius)}
 .img img{width:100%;height:100%;object-fit:cover}
+.img picture{display:contents}
 .img.ph{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#e6dac7,#e6dac7 12px,#dccdb6 12px,#dccdb6 24px)}
 .img.ph::after{content:"📷 " attr(data-label);color:var(--wood);font-weight:700;padding:12px;text-align:center;font-size:.9rem}
 
@@ -65,6 +70,8 @@ section{padding:64px 0}
 .grid.c2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:center}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .card .img{border-radius:0;aspect-ratio:4/3}
+.card > .body:first-child{border-top:4px solid var(--red)}
+.grid > .card:not(:has(> .img)){align-self:start}
 .card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .price{font-family:"Fraunces",Georgia,serif;font-weight:700;color:var(--red);font-size:1.15rem;white-space:nowrap}
@@ -89,12 +96,22 @@ section{padding:64px 0}
 .event p{margin:0;font-size:.9rem;color:var(--muted)}
 .event .time{font-weight:700;color:var(--ink)}
 .event.private .date{background:var(--wood)}
+.event.closed .date{background:#9a9089}
+.event p a{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.25)}
+.event p a:hover{color:var(--red)}
+.events-empty{margin:0;color:var(--muted)}
+.events-error{margin:0 0 16px;font-size:.88rem;color:var(--muted)}
+.list-month{margin:28px 0 12px}
+.list-month:first-child,h2+.list-month{margin-top:16px}
+[hidden]{display:none!important}
 
 /* Month grid */
 .month{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:40px}
 .month-title{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--cream);padding:14px 20px}
 .month-title h3{color:var(--cream);margin:0}
-.month-title .arrows span{display:inline-block;padding:4px 12px;border:1px solid rgba(246,239,227,.35);border-radius:6px;margin-left:6px;opacity:.6;font-size:.9rem}
+.month-title .arrows span,.month-title .arrows button{display:inline-block;padding:4px 12px;border:1px solid rgba(246,239,227,.35);border-radius:6px;margin-left:6px;opacity:.6;font-size:.9rem;background:none;color:inherit;font-family:inherit}
+.month-title .arrows button{cursor:pointer;opacity:.9}
+.month-title .arrows button:hover,.month-title .arrows button:focus-visible{opacity:1;background:rgba(246,239,227,.14)}
 .days{display:grid;grid-template-columns:repeat(7,1fr)}
 .days .dname{background:var(--cream);font-weight:700;text-align:center;padding:8px 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--wood)}
 .days .d{min-height:96px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:6px;font-size:.8rem}
@@ -102,11 +119,29 @@ section{padding:64px 0}
 .days .d .n{font-weight:700;color:var(--muted)}
 .days .d.empty{background:#faf6ef}
 .days .d.today{background:#fff4e8}
-.days .d.today .n{color:var(--red)}
-.pill{display:block;margin-top:4px;padding:3px 6px;border-radius:5px;background:var(--red);color:#fff;font-size:.72rem;line-height:1.3}
-.pill.p2{background:var(--sage)} .pill.p3{background:#b0702c} .pill.p4{background:#43617a} .pill.priv{background:var(--wood)} .pill.closed{background:#9a9089}
+.days .d.today .n{color:var(--red);display:inline-block;min-width:1.8em;padding:1px 4px;text-align:center;border:2px solid var(--red);border-radius:999px;line-height:1.2}
+.pill{display:block;width:100%;margin-top:4px;border:0;font-family:inherit;text-align:left;cursor:pointer;padding:3px 6px;border-radius:5px;background:var(--c,var(--red));color:#fff;font-size:.72rem;line-height:1.3}
+.pill:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.event-modal{width:min(420px,calc(100vw - 32px));max-width:none;padding:0;border:0;border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.event-modal::backdrop{background:rgba(30,20,12,.55)}
+.event-modal .em{position:relative;padding:22px 24px 24px;border-left:8px solid var(--c,var(--red))}
+.event-modal h3{font-family:'Fraunces',serif;margin:0 28px 6px 0}
+.event-modal p{margin:4px 0}
+.event-modal .em-date{font-weight:700}
+.event-modal .em-type{font-style:italic;color:var(--muted)}
+.event-modal .em-place{margin-top:12px}
+.event-modal .em-directions{display:inline-block;margin-top:14px;padding:11px 20px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.event-modal .em-directions:hover,.event-modal .em-directions:focus-visible{filter:brightness(.9)}
+.event-modal .em-cal{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.event-modal .em-cal-h{font-weight:700;font-size:.9rem;margin:0 0 8px}
+.event-modal .em-cal-btn{display:inline-block;margin:0 8px 8px 0;padding:8px 14px;border:2px solid var(--red);border-radius:6px;background:transparent;color:var(--red);font-weight:700;font-size:.9rem;text-decoration:none}
+.event-modal .em-cal-btn:hover,.event-modal .em-cal-btn:focus-visible{background:var(--red);color:#fff}
+@media(max-width:480px){.event-modal .em-cal-btn{display:block;margin-right:0;text-align:center}}
+.event-modal .em-close{position:absolute;top:6px;right:8px;width:36px;height:36px;border:0;background:none;font-size:1.6rem;line-height:1;color:var(--ink);cursor:pointer}
+.pill.priv{background:var(--wood)} .pill.closed{background:#9a9089}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;margin-bottom:20px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c,var(--red))}
+.legend i.priv{background:var(--wood)} .legend i.closed{background:#9a9089}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .filters select{padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit}
 
@@ -186,3 +221,14 @@ section{padding:64px 0}
   .pill{font-size:.62rem;padding:2px 3px}
   .hero{min-height:64vh}
 }
+/* Phones: month-grid pills show a short one-line title (no time); the full text is in the pill's tooltip */
+@media (max-width:600px){
+  .days{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .days .d{min-width:0;padding:3px}
+  .pill{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.6rem;line-height:1.35;padding:1px 3px;margin-top:3px}
+  .pill br,.pill .pt{display:none}
+}
+
+/* Narrow screens: shrink the name; hide the header tagline (the footer still shows it) */
+@media (max-width:600px){ .logo{font-size:1.2rem} .logo-mark{height:46px} .site-footer .logo-mark{height:80px} }
+@media (max-width:420px){ .logo{font-size:1.1rem} .logo-mark{height:40px} .site-header .logo-tag{display:none} }
