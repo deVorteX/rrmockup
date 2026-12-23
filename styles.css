@@ -107,9 +107,11 @@ section{padding:64px 0}
 
 /* Month grid */
 .month{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:40px}
-.month-title{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--cream);padding:14px 20px}
-.month-title h3{color:var(--cream);margin:0}
-.month-title .arrows span,.month-title .arrows button{display:inline-block;padding:4px 12px;border:1px solid rgba(246,239,227,.35);border-radius:6px;margin-left:6px;opacity:.6;font-size:.9rem;background:none;color:inherit;font-family:inherit}
+.month-title{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--cream);padding:14px 20px}
+.month-title h3{color:var(--cream);margin:0;min-width:0}
+/* Prev/Next stay side by side: the arrows box never shrinks or wraps; the month name gives way instead */
+.month-title .arrows{display:flex;flex:none;gap:6px}
+.month-title .arrows span,.month-title .arrows button{display:inline-block;padding:4px 12px;border:1px solid rgba(246,239,227,.35);border-radius:6px;white-space:nowrap;opacity:.6;font-size:.9rem;background:none;color:inherit;font-family:inherit}
 .month-title .arrows button{cursor:pointer;opacity:.9}
 .month-title .arrows button:hover,.month-title .arrows button:focus-visible{opacity:1;background:rgba(246,239,227,.14)}
 .days{display:grid;grid-template-columns:repeat(7,1fr)}
@@ -227,6 +229,9 @@ section{padding:64px 0}
   .days .d{min-width:0;padding:3px}
   .pill{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.6rem;line-height:1.35;padding:1px 3px;margin-top:3px}
   .pill br,.pill .pt{display:none}
+  .month-title{padding:12px 14px;gap:8px}
+  .month-title h3{font-size:1.15rem}
+  .month-title .arrows button{padding:4px 10px;font-size:.85rem}
 }
 
 /* Narrow screens: shrink the name; hide the header tagline (the footer still shows it) */
